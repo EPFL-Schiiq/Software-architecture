@@ -1,0 +1,8 @@
+{
+    "python.analysis.extraPaths": [
+        "/home/andres/marcos_pack",
+        "/home/andres/marcos_pack/marcos_client",
+        "/home/andres/marcos_pack/marcos_experiment",
+        "/NMR_Simulator_Published/"
+        ]
+}
