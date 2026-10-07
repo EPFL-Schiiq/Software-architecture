@@ -1,3 +1,8 @@
+"""
+Author: Andrés Quesnel González
+Basic example of a MaRCoS experiment, with a single qubit and a single pulse. The pulse is a pi rotation around the X axis.
+"""
+
 import numpy as np
 import matplotlib.pyplot as plt
 
