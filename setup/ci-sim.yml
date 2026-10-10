@@ -1,0 +1,10 @@
+# Optional CI: copy to <repo>/.github/workflows/sim.yml to run the simulator self-test on every push.
+name: simulator
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  test_marga_model:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t marga-sim setup
+      - run: docker run --rm marga-sim test

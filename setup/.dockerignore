@@ -1,0 +1,5 @@
+.git
+.venv
+**/__pycache__
+third_party/marga/build
+third_party/marcos_client/local_config.py
