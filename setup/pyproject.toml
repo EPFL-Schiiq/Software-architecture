@@ -1,9 +1,0 @@
-[project]
-name = "schiiq-control"
-version = "0.1.0"
-description = "EPFL Schiiq NMR qubit control on MaRCoS (Red Pitaya SDRLab 122-16)"
-requires-python = ">=3.10"
-dependencies = ["msgpack", "numpy", "scipy", "matplotlib"]
-
-[tool.uv]
-package = false

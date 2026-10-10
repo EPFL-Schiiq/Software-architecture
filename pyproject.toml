@@ -1,0 +1,17 @@
+[project]
+name = "software-architecture"
+version = "0.1.0"
+description = "EPFL Schiiq: NMR qubit control software (MaRCoS on Red Pitaya SDRLab 122-16)"
+requires-python = ">=3.10"
+dependencies = [
+    "msgpack",
+    "numpy",
+    "scipy",
+    "matplotlib",
+    "jupyterlab>=4.6.4",
+    "ipykernel>=7.3.0",
+    "nbstripout>=0.9.1",
+]
+
+[tool.uv]
+package = false

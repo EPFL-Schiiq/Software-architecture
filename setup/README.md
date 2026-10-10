@@ -2,12 +2,12 @@
 
 A self-contained folder for driving the Red Pitaya **SDRLab 122-16** with
 [MaRCoS](https://github.com/vnegnev/marcos_extras/wiki). It works the same on macOS, Linux and
-Windows (WSL2). Copy it into any repo; run all commands below from **inside `setup/`**.
+Windows (WSL2). Run the commands below from **inside `setup/`**. The Python environment
+(`pyproject.toml`, `uv.lock`) lives at the **repository root** and is shared by the whole repo.
 
 ```
 setup/
 ├── third_party/            pinned MaRCoS: marcos_client, marcos_server, marcos_extras, marga
-├── pyproject.toml, uv.lock Python environment (uv)
 ├── Dockerfile              simulator (Linux container): FPGA model + server
 ├── deploy.sh               loads the bitstream and builds the server on the board
 ├── local_config.example.py template for marcos_client's per-machine config
@@ -29,7 +29,11 @@ setup/
 cd setup
 uv sync
 cp local_config.example.py third_party/marcos_client/local_config.py
+uv run nbstripout --install
 ```
+
+`uv sync` creates `.venv/` at the repo root. `nbstripout --install` makes git strip notebook
+outputs on commit; it is needed once per clone.
 
 `local_config.py` is per machine and gitignored. It holds the server address: `"localhost"`
 for the simulator, or the board's IP.
@@ -67,6 +71,10 @@ Expected messages in the simulator log:
 - a restart after each experiment;
 - `Parsing the MPack tree failed` during `test_server`, which deliberately sends a malformed
   packet.
+
+**Notebook:** `uv run jupyter lab`, then open `tutorials/run_experiment.ipynb`. It starts the
+simulator, runs a script from `experiments/` of your choice and shows the results, with no
+second terminal.
 
 ## 4. Red Pitaya
 
