@@ -6,7 +6,11 @@ Basic example of a MaRCoS experiment, with a single qubit and a single pulse. Th
 import numpy as np
 import matplotlib.pyplot as plt
 
-from marcos_experiments import external
+import os, sys
+here = os.path.dirname(os.path.abspath(__file__))
+sys.path.append(os.path.join(here, "..", "setup", "third_party"))
+sys.path.append(os.path.join(here, "..", "setup", "third_party", "marcos_client"))
+
 from marcos_client import experiment as ex
 
 gamma0 = 12e6
