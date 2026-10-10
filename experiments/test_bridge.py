@@ -8,8 +8,8 @@ import sys
 
 here = os.path.dirname(os.path.abspath(__file__))
 sys.path.append(os.path.join(here, ".."))   # nmr_to_marcos
-sys.path.append(os.path.join(here, "..", "..", "marcos_pack"))   # marcos_client
-sys.path.append(os.path.join(here, "..", "..", "marcos_pack", "marcos_client"))   # local_config
+sys.path.append(os.path.join(here, "..", "setup", "third_party"))   # marcos_client
+sys.path.append(os.path.join(here, "..", "setup", "third_party", "marcos_client"))   # local_config
 
 import numpy as np
 import matplotlib.pyplot as plt
