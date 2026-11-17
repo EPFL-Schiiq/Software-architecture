@@ -74,28 +74,68 @@ Expected messages in the simulator log:
 
 **Notebook:** `uv run jupyter lab`, then open `tutorials/run_experiment.ipynb`. It starts the
 simulator, runs a script from `experiments/` of your choice and shows the results, with no
-second terminal.
+second terminal. The notebook is for the simulator only: it always talks to `localhost`.
+For the board, run the scripts directly, e.g. `uv run python experiments/tx_then_rx.py`.
 
 ## 4. Red Pitaya
 
-1. Flash the MaRCoS SD-card image and connect the board by Ethernet. See the
-   [setup guide](https://github.com/vnegnev/marcos_extras/wiki/guide_setting_marcos_up).
-2. Give the laptop a static IP on the board's subnet and check with `ping <ip>`.
+Tested on 2026-11-17: `experiments/tx_then_rx.py` with an OUT1 → IN1 SMA cable gives the
+10 kHz tone during the pulse only, and its amplitude doubles with `TX_AMP`. TX0 is OUT1, RX0
+is IN1.
+
+1. **Flash the MaRCoS SD-card image** (`sdimage-bootpart-202004030120-mmcblk0.direct`, from
+   the [setup guide](https://github.com/vnegnev/marcos_extras/wiki/guide_setting_marcos_up)).
+   The official Red Pitaya OS does **not** work: OS 3.00 has no `/dev/xdevcfg`, and
+   `copy_bitstream.sh` then writes a plain file there and reports success while the FPGA keeps
+   the stock design.
+
+   On macOS: find the card with `diskutil list external physical`, then
+   ```bash
+   diskutil unmountDisk /dev/diskN
+   sudo dd if=sdimage-bootpart-202004030120-mmcblk0.direct of=/dev/rdiskN bs=1m status=progress
+   sync
+   ```
+   macOS mounts the card's `boot` partition straight after writing and adds `.fseventsd`,
+   so a checksum of the whole card never matches the image. Compare the boot files and the
+   checksum of the Linux partition instead.
+2. **Network.** The image asks for DHCP on `eth0`. On a direct cable with no DHCP server it
+   still gets an IPv6 link-local address and advertises itself as `redpitaya.local`, which is
+   enough for SSH and `deploy.sh`. `marcos_server` listens on IPv4 only, so give the board a
+   fixed IPv4 in the laptop's link-local range, once:
+   ```bash
+   ssh root@redpitaya.local 'cp -n /etc/network/interfaces /etc/network/interfaces.orig;
+     grep -q 169.254.122.16 /etc/network/interfaces || sed -i "/^iface eth0 inet dhcp$/a\\	up ip addr add 169.254.122.16/16 dev eth0 || true" /etc/network/interfaces'
+   ```
+   It applies from the next boot (now: `ssh root@redpitaya.local 'ip addr add 169.254.122.16/16 dev eth0'`).
+   The `up` line runs after the DHCP client has cleared `eth0`, so the address stays.
+
+   **macOS:** if the laptop is also on Wi-Fi, macOS may send `169.254.x.x` traffic out over
+   Wi-Fi and the board does not answer. Turn Wi-Fi off, or run
+   `ping -c 1 -b <interface> 169.254.122.16` once (find the USB adapter's name, e.g. `en8`,
+   with `networksetup -listallhardwareports`). Internet Sharing, which would give the board a
+   DHCP address, is refused when the Wi-Fi uses 802.1X (as eduroam/EPFL does).
+
    **WSL2:** if the ping fails, add `networkingMode=mirrored` under `[wsl2]` in
    `%UserProfile%\.wslconfig`, then run `wsl --shutdown`.
-3. Run `ssh-copy-id root@<ip>` once (the default password is `root`).
-4. Deploy and start the server:
+3. **SSH.** The MaRCoS image lets `root` in without a password. On other images run
+   `ssh-copy-id root@<ip>` once.
+4. **Deploy and start the server:**
    ```bash
-   ./deploy.sh <ip>
-   ssh root@<ip> ~/marcos_server
+   ./deploy.sh redpitaya.local
+   ssh root@redpitaya.local './marcos_server'
    ```
    `deploy.sh` loads the bitstream and compiles the server on the board (1–2 min); the
-   second command runs the server (leave it running).
+   second command runs the server (leave it running, Ctrl-C stops it). Keep the quotes: in
+   zsh an unquoted `~/marcos_server` becomes the *laptop's* home folder.
 
-   After every board reboot, reload the bitstream:
-   `cd third_party/marcos_extras && ./copy_bitstream.sh <ip> rp-122`.
-5. Set `ip_address = "<ip>"` in `third_party/marcos_client/local_config.py`. Then run the
-   same commands as for the simulator.
+   After every board reboot, reload the bitstream and start the server again:
+   ```bash
+   cd third_party/marcos_extras && ./copy_bitstream.sh redpitaya.local rp-122
+   ssh root@redpitaya.local './marcos_server'
+   ```
+5. Set `ip_address = "169.254.122.16"` in `third_party/marcos_client/local_config.py`
+   (`"localhost"` for the simulator). Then run the experiment scripts as for the simulator.
+   `gpa-fhdo gradient error` in the messages is expected when no gradient board is attached.
 
 ## Pinned versions
 
