@@ -5,3 +5,7 @@ venv/
 .ipynb_checkpoints/
 .DS_Store
 data/
+.env
+.vscode/
+.pytest_cache/
+*.egg-info/

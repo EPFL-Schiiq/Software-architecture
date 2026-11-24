@@ -8,6 +8,11 @@ dependencies = [
     "numpy",
     "scipy",
     "matplotlib",
+]
+
+[dependency-groups]
+# Notebook tools for tutorials/ and the nbstripout git filter; `uv sync` installs them by default.
+dev = [
     "jupyterlab>=4.6.4",
     "ipykernel>=7.3.0",
     "nbstripout>=0.9.1",

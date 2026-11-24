@@ -40,7 +40,8 @@ for the simulator, or the board's IP.
 
 ## 3. Simulator
 
-On macOS, run `colima start` first. [DON'T forget to do `colima stop` when you are done, otherwise your terminal will stay in linux] Then:
+On macOS, run `colima start` first, and `colima stop` when you are done: otherwise Colima's Linux VM
+keeps running in the background and holding its memory. Then:
 
 ```bash
 docker build -t marga-sim .
