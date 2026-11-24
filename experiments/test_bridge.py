@@ -1,13 +1,13 @@
 """
 Author: Andrés Quesnel González
-Take gate tuples in the simulator's format, convert them with nmr_to_marcos.py, and drive MaRCoS.
+Take gate tuples in the simulator's format, convert them with lib/nmr_to_marcos.py, and drive MaRCoS.
 """
 
 import os
 import sys
 
 here = os.path.dirname(os.path.abspath(__file__))
-sys.path.append(os.path.join(here, ".."))   # nmr_to_marcos
+sys.path.append(os.path.join(here, "lib"))   # nmr_to_marcos
 sys.path.append(os.path.join(here, "..", "setup", "third_party"))   # marcos_client
 sys.path.append(os.path.join(here, "..", "setup", "third_party", "marcos_client"))   # local_config
 
