@@ -12,7 +12,7 @@ setup/
 ├── deploy.sh               loads the bitstream and builds the server on the board
 ├── local_config.example.py template for marcos_client's per-machine config
 ├── examples/               first_experiment.py, plus external.py (path helper)
-└── ci-sim.yml              optional CI; copy to <repo>/.github/workflows/sim.yml
+└── ci-sim.yml              optional CI, not enabled: needs a runner with ≥ 4 CPUs
 ```
 
 ## 1. Install (once per machine)

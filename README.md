@@ -27,13 +27,5 @@ the Red Pitaya.
 
 ## Experiments
 
-| Script | Runs on | Verified on the board |
-|---|---|---|
-| `experiments/tx_then_rx.py` | MaRCoS, TX0 → RX0 cable | 2026-11-17 |
-| `experiments/tx_only.py` | MaRCoS, TX0 → oscilloscope | |
-| `experiments/rx_only.py` | MaRCoS, signal generator → RX0 | |
-| `experiments/first_marcos_pulse.py` | MaRCoS | |
-| `experiments/test_bridge.py` | MaRCoS; gate tuples → pulses via `lib/nmr_to_marcos.py` | |
-
-Each script's docstring gives its wiring and the expected result. All scripts drive the board
-through MaRCoS; don't use Red Pitaya's own Python API.
+The test scripts, their wiring and which ones have worked on the board are listed in
+[experiments/README.md](experiments/README.md). All of them drive the board through MaRCoS.

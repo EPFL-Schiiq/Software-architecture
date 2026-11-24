@@ -1,4 +1,6 @@
 # Optional CI: copy to <repo>/.github/workflows/sim.yml to run the simulator self-test on every push.
+# Not enabled: the simulator needs >= 4 CPUs (docker-entrypoint.sh exits otherwise), and GitHub's
+# standard runners for private repositories have 2. It works on a public repository or a larger runner.
 name: simulator
 on: [push, pull_request, workflow_dispatch]
 jobs:
